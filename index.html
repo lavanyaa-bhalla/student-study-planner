@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top navigation bar ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <span class="logo">Study<span class="logo-accent">Planner</span></span>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#planner">Planner</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Landing (hero) section ===== -->
+  <section class="hero">
+    <div class="container">
+      <h1>Student Study Planner</h1>
+      <!-- HERO MESSAGE (start) -->
+      <p class="hero-text">
+        Plan your study sessions, keep track of assignments and see how much
+        of today's work is finished, all in one simple page.
+      </p>
+      <a href="#planner" class="btn btn-primary">Start Planning</a>
+      <!-- HERO MESSAGE (end) -->
+    </div>
+  </section>
+
+  <!-- ===== About section ===== -->
+  <section id="about" class="about container">
+    <h2>What this planner does</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Add study tasks</h3>
+        <p>Write down the subject, the topic and the date it is due.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Set priorities</h3>
+        <p>Mark each task as high, medium or low priority.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Track progress</h3>
+        <p>Tick tasks off and watch the progress bar fill up.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Planner section ===== -->
+  <section id="planner" class="planner container">
+    <h2>My Study Tasks</h2>
+
+    <!-- Form to add a new task -->
+    <form id="task-form" class="task-form">
+      <input type="text" id="subject-input" placeholder="Subject (e.g. Maths)" required>
+      <input type="text" id="topic-input" placeholder="Topic or task (e.g. Revise chapter 4)" required>
+      <input type="date" id="date-input">
+      <select id="priority-input">
+        <option value="high">High priority</option>
+        <option value="medium" selected>Medium priority</option>
+        <option value="low">Low priority</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Add Task</button>
+    </form>
+
+    <!-- Progress area -->
+    <div class="progress-box">
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <p id="progress-message" class="progress-message"></p>
+    </div>
+
+    <!-- Filter buttons -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="done">Completed</button>
+      <button id="clear-done" class="btn btn-light">Clear completed</button>
+    </div>
+
+    <!-- The list of tasks is filled in by script.js -->
+    <ul id="task-list" class="task-list"></ul>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Student Study Planner &middot; UCS 745 Cloud and DevOps Lab Project</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

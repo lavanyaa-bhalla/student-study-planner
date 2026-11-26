@@ -1,0 +1,322 @@
+/* ===== Student Study Planner - styles ===== */
+
+/* Basic reset and page font */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --navy: #1f2a44;
+  --teal: #12877c;
+  --teal-dark: #0d6b62;
+  --light: #f4f6f9;
+  --border: #dde2ea;
+  --text: #2b2f36;
+  --muted: #6b7280;
+  --high: #c0392b;
+  --medium: #d68910;
+  --low: #2e86c1;
+}
+
+body {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+h2 {
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+/* ===== Navigation bar ===== */
+.navbar {
+  background: var(--navy);
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.logo-accent {
+  color: #6fd3c7;
+}
+
+.navbar nav a {
+  color: #dfe6f0;
+  text-decoration: none;
+  margin-left: 22px;
+}
+
+.navbar nav a:hover {
+  color: #ffffff;
+}
+
+/* ===== Hero / landing section ===== */
+.hero {
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  color: #ffffff;
+  text-align: center;
+  padding: 90px 0 80px;
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  margin-bottom: 14px;
+}
+
+.hero-text {
+  max-width: 600px;
+  margin: 0 auto 28px;
+  font-size: 1.1rem;
+  color: #e8f1f5;
+}
+
+/* Small "at a glance" dashboard used in the hero section */
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 auto 28px;
+}
+
+.stat {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 10px 18px;
+  min-width: 130px;
+  font-size: 0.9rem;
+}
+
+.stat span {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.hero .btn-primary {
+  background: #ffffff;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: var(--teal-dark);
+  color: #ffffff;
+}
+
+.btn-light {
+  background: var(--light);
+  color: var(--text);
+  border: 1px solid var(--border);
+  margin-left: auto;
+}
+
+/* ===== About section ===== */
+.about {
+  padding: 60px 0 30px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.feature-card {
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.feature-card h3 {
+  color: var(--teal-dark);
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+/* ===== Planner section ===== */
+.planner {
+  padding: 30px 0 70px;
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr auto;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.task-form input,
+.task-form select {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+/* Progress bar */
+.progress-box {
+  margin-bottom: 20px;
+}
+
+.progress-track {
+  height: 12px;
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--teal);
+  transition: width 0.3s ease;
+}
+
+.progress-message {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Filter buttons */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+/* Task list */
+.task-list {
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--medium);
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.task-item.high {
+  border-left-color: var(--high);
+}
+
+.task-item.low {
+  border-left-color: var(--low);
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-subject {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.task-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.task-item.done .task-topic,
+.task-item.done .task-subject {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--high);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.empty-note {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: var(--navy);
+  color: #c9d3e0;
+  text-align: center;
+  padding: 18px 0;
+  font-size: 0.9rem;
+}
+
+/* ===== Small screens ===== */
+@media (max-width: 720px) {
+  .task-form {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+}
